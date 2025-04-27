@@ -1,6 +1,3 @@
-    .set NULL, 0
-
-
     .text
 
     .global spawn

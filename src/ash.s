@@ -30,13 +30,12 @@ repl:
     ldr x2, =buff
     strb w1, [x2, x0]
 
-    // set entry as first arg of argv
-    ldr x8, =buff
+    ldr x0, =buff
     ldr x1, =argv
-    str x8, [x1]
+    bl split_args
 
     ldr x0, =buff
-    // x1 already stored
+    ldr x1, =argv
     ldr x2, =env
     bl spawn
 
@@ -49,15 +48,21 @@ exit:
 
     .section .bss
 buff:
-    .space 64
+    .space 128
 
     .section .data
 prompt:
     .string "=> "
-pathname:
-    .asciz "/usr/bin/ls"
 argv:
-    .xword pathname
+    .xword 0
+    .xword 0
+    .xword 0
+    .xword 0
+    .xword 0
+    .xword 0
+    .xword 0
+    .xword 0
+    .xword 0
     .xword 0
 env:
     .xword 0
