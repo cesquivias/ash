@@ -11,7 +11,7 @@ LIBS_BUILD := $(patsubst $(SRC_DIR)/%.s, $(BUILD_DIR)/%.o, $(LIBS_SRC))
 all: $(BUILD_DIR) $(BUILD_DIR)/ash
 
 test: all
-	for t in $(TEST_DIR)/*.sh ; do \
+	for t in "$(TEST_DIR)/*.sh" ; do \
 		echo Run test $$t ; \
 		PATH=$(BUILD_DIR):$$PATH bash $$t ; \
 	done
@@ -35,12 +35,12 @@ $(BUILD_DIR)/%.so: $(BUILD_DIR)/%.o | $(BUILD_DIR) $(BUILD_DIR)/lib
 $(BUILD_DIR)/%: $(LIBS_BUILD) $(BUILD_DIR)/%.o | $(BUILD_DIR)/lib
 	ld $^ -o $@ -static -nostdlib
 
-# C files
+# C files -> bin
 $(BUILD_DIR)/%: $(SRC_DIR)/%.c
 	$(CC) $(CFLAGS) $< -o $@
 
 # test C file -> bin
 $(BUILD_DIR)/%: $(LIBS_BUILD) $(TEST_DIR)/%.c
-	$(CC) $(CFLAGS)
+	$(CC) $(CFLAGS) $^ -o $@
 
 .PHONY: all test clean
