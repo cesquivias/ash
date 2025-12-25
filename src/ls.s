@@ -36,10 +36,13 @@ main:
     ldr x1, =argv
     ldr x1, [x1]
     ldr x1, [x1, #8]
-    mov x2, #0x00040000
+    mov x2, #0x0004000         // flags
     mov x3, #0
     mov x8, #56
     svc #0
+
+    cmp x0, #0
+    blt exit_err
 
     mov x27, x0                 // fd
 
@@ -86,7 +89,7 @@ exit:
     svc #0
 
 exit_err:
-    mov x0, #1
+    neg w0, w0
     mov x8, #93
     svc #0
 
