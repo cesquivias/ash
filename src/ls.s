@@ -25,17 +25,24 @@ next_auxv:
     cmp x0, #0
     bne next_auxv
 
+    // round stack pointer to nearest 16
+    add x28, x28, #15
+    bic x28, x28, #15
     mov sp, x28
 
 main:
     cmp x27, #2
-    blt exit_err
+    bge load_argv
+    ldr x1, =cwd
+    b openat
 
-    // openat
-    mov x0, #-100
+load_argv:
     ldr x1, =argv
     ldr x1, [x1]
     ldr x1, [x1, #8]
+
+openat:
+    mov x0, #-100
     mov x2, #0x0004000         // flags
     mov x3, #0
     mov x8, #56
@@ -108,3 +115,5 @@ nl:
     .asciz "\n"
 sl:
     .asciz "/"
+cwd:
+    .asciz "."
