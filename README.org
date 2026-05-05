@@ -1,0 +1,15 @@
+#+title: Ash (Assembly Shell)
+
+A shell written entirely in ARM64 assembly. No dependencies used. Made for learning purposes.
+
+* How to build
+Just run the make file
+
+#+begin_src sh
+make
+#+end_src
+
+* How to run
+#+begin_src sh
+./build/ash
+#+end_src
